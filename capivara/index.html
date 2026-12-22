@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CAPIVARA METROIDVANIA — O Copo de Suco Ciclope</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: #0b090e;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Segoe UI', system-ui, -apple-system, Roboto, Ubuntu, sans-serif;
+    }
+    #stage {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    canvas {
+      display: block;
+      background: #14101a;
+      box-shadow: 0 0 60px rgba(0, 0, 0, 0.88), 0 0 2px rgba(255, 145, 50, 0.4);
+      cursor: crosshair;
+      max-width: 100vw;
+      max-height: 100vh;
+      aspect-ratio: 16 / 9;
+    }
+    #controls-bar {
+      position: fixed;
+      bottom: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 13px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(14, 10, 20, 0.78);
+      border: 1px solid rgba(255, 165, 65, 0.28);
+      color: rgba(246, 240, 255, 0.86);
+      font-size: 12px;
+      pointer-events: none;
+      backdrop-filter: blur(4px);
+      white-space: nowrap;
+    }
+    #controls-bar span b {
+      color: #ffae42;
+      font-weight: 700;
+    }
+    @media (max-width: 780px) {
+      #controls-bar { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div id="stage">
+    <canvas id="game" width="960" height="540"></canvas>
+  </div>
+  <div id="controls-bar">
+    <span><b>WASD / Setas</b> Mover &amp; Agarrar Parede</span>
+    <span><b>Espaço / Z</b> Pular</span>
+    <span><b>X / J / Clique</b> Ataque</span>
+    <span><b>Shift / K / C / Dir.</b> Esquiva Precisa</span>
+    <span><b>M</b> Mapa</span>
+    <span><b>P / Esc</b> Pausa</span>
+    <span><b>F</b> Tela Cheia</span>
+  </div>
+
+  <script src="js/audio.js"></script>
+  <script src="js/world.js"></script>
+  <script src="js/player.js"></script>
+  <script src="js/enemies.js"></script>
+  <script src="js/boss.js"></script>
+  <script src="js/renderer.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
