@@ -1591,4 +1591,5 @@
   }
 
   CV.Renderer = Renderer;
+  CV.drawBoss = drawBoss;
 })(window.CV = window.CV || {});

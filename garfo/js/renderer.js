@@ -1732,4 +1732,5 @@
   }
 
   GV.Renderer = Renderer;
+  GV.drawBoss = drawBoss;
 })(window.GV = window.GV || {});

@@ -1,0 +1,65 @@
+@import url('fonts/fonts.css');
+
+.jp-bar {
+  --h: 48px;
+  position: relative;
+  z-index: 10;
+  flex: none;
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  height: var(--h);
+  overflow: hidden;
+  background: var(--jp-color);
+  color: #fff;
+  font-family: 'Baloo 2', system-ui, sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+}
+.jp-bar a { color: inherit; text-decoration: none; }
+.jp-bar__home {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 28px 0 16px;
+  font-family: 'Bagel Fat One', system-ui, sans-serif;
+  font-size: 20px;
+  font-weight: 400;
+}
+.jp-bar__home img { display: block; width: 30px; height: 30px; transition: transform 0.2s; }
+.jp-bar__home:hover img { transform: rotate(-14deg) scale(1.12); }
+
+/* The slanted tabs repeat the slanted worlds of the home page. */
+.jp-bar__games { display: flex; margin-right: -22px; }
+.jp-bar__game:last-child { padding-right: 44px; }
+.jp-bar__game {
+  display: grid;
+  place-items: center;
+  padding: 0 30px;
+  margin-left: -18px;
+  background: var(--tab);
+  clip-path: polygon(22px 0, 100% 0, calc(100% - 22px) 100%, 0 100%);
+  transition: padding 0.2s;
+}
+a.jp-bar__game:hover { padding-left: 42px; }
+.jp-bar__game[aria-current] { background: #fff; color: var(--tab); }
+.jp-bar a:focus-visible { outline: 3px solid #ffd23c; outline-offset: -5px; }
+
+/* The game page is a full-height stage. The bar takes its height from the stage. */
+body.jp-has-bar { flex-direction: column; justify-content: flex-start; }
+body.jp-has-bar #stage { flex: none; height: calc(100vh - 48px); height: calc(100dvh - 48px); }
+body.jp-has-bar #game { max-height: calc(100vh - 48px); max-height: calc(100dvh - 48px); }
+body.jp-has-bar #game:fullscreen { max-height: 100vh; }
+
+@media (max-width: 640px) {
+  .jp-bar__home span { display: none; }
+  .jp-bar__home { padding-right: 8px; }
+  .jp-bar__game { padding: 0 24px; font-size: 15px; }
+  .jp-bar__game:last-child { padding-right: 38px; }
+  a.jp-bar__game:hover { padding-left: 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .jp-bar * { transition: none !important; }
+}

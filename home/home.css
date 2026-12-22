@@ -1,0 +1,141 @@
+:root {
+  --ink: #1d0b3a;
+  --banana: #ffd23c;
+  --slant: 38px;
+  --road: 84px;
+}
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; overflow: hidden; }
+body {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  background: linear-gradient(100deg, #5b2bc4 33%, #08705a 33% 67%, #c2352b 67%);
+  color: #fff;
+  font-family: 'Baloo 2', system-ui, sans-serif;
+}
+canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+#pelican { z-index: 3; inset: 0 auto auto 0; width: 260px; height: 220px; will-change: transform; }
+h1, main, footer { position: relative; }
+
+h1, h2 {
+  font-family: 'Bagel Fat One', system-ui, sans-serif;
+  font-weight: 400;
+  line-height: 1;
+  color: #fff;
+  -webkit-text-stroke: 0.2em var(--ink);
+  paint-order: stroke fill;
+}
+h1 {
+  position: absolute;
+  z-index: 2;
+  top: clamp(14px, 3.4vh, 36px);
+  width: 100%;
+  font-size: clamp(34px, 7.4vw, 116px);
+  text-align: center;
+  white-space: nowrap;
+  color: var(--banana);
+  pointer-events: none;
+}
+h1 span { display: inline-block; white-space: pre; will-change: transform; }
+
+main { flex: 1; display: flex; min-height: 0; }
+.world {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-inline: calc(var(--slant) * -0.5);
+  padding: 0 calc(var(--slant) + 14px) clamp(26px, 8vh, 84px);
+  clip-path: polygon(var(--slant) 0, 100% 0, calc(100% - var(--slant)) 100%, 0 100%);
+  color: inherit;
+  text-align: center;
+  text-decoration: none;
+  outline: none;
+  transition: flex-grow 0.45s cubic-bezier(0.3, 1.35, 0.5, 1);
+}
+.world:first-child { margin-left: 0; clip-path: polygon(0 0, 100% 0, calc(100% - var(--slant)) 100%, 0 100%); }
+.world:last-child { margin-right: 0; clip-path: polygon(var(--slant) 0, 100% 0, 100% 100%, 0 100%); }
+.world.on { flex-grow: 1.55; }
+.world.go { flex-grow: 40; }
+
+h2 { margin-inline: -24px; font-size: clamp(22px, 2.75vw, 50px); white-space: nowrap; }
+.world p {
+  max-width: 25ch;
+  font-size: clamp(16px, 1.35vw, 21px);
+  font-weight: 700;
+  line-height: 1.2;
+  text-wrap: balance;
+  -webkit-text-stroke: 0.26em var(--ink);
+  paint-order: stroke fill;
+}
+.play {
+  margin-top: 6px;
+  padding: 7px 28px 5px;
+  border: 4px solid var(--ink);
+  border-radius: 14px 18px 12px 20px;
+  background: #fff;
+  box-shadow: 0 6px 0 var(--ink);
+  color: var(--ink);
+  font-family: 'Bagel Fat One', system-ui, sans-serif;
+  font-size: clamp(18px, 1.6vw, 25px);
+  line-height: 1.2;
+}
+.world.on .play { background: var(--banana); transform: translateY(3px); box-shadow: 0 3px 0 var(--ink); }
+.world:focus-visible .play { outline: 4px solid #fff; outline-offset: 3px; }
+
+footer { flex: none; height: var(--road); }
+#pause {
+  position: absolute;
+  right: 12px;
+  top: calc(50% - 18px);
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 3px solid var(--ink);
+  border-radius: 50%;
+  background: #fff;
+  cursor: pointer;
+}
+#pause::before {
+  content: '';
+  width: 14px;
+  height: 16px;
+  background: linear-gradient(90deg, var(--ink) 38%, transparent 38% 62%, var(--ink) 62%);
+}
+#pause.paused::before { margin-left: 3px; background: var(--ink); clip-path: polygon(0 0, 100% 50%, 0 100%); }
+#pause:hover { background: var(--banana); }
+#pause:focus-visible { outline: 3px solid var(--banana); }
+
+/* In a portrait window the worlds are horizontal bands. */
+@media (max-aspect-ratio: 1/1) {
+  :root { --slant: 22px; --road: 70px; }
+  h1 { font-size: min(9.4vw, 72px); }
+  main { flex-direction: column; }
+  .world, .world:first-child, .world:last-child { margin-inline: 0; }
+  .world {
+    align-items: flex-start;
+    gap: 4px;
+    margin-block: calc(var(--slant) * -0.5);
+    padding: 0 45% calc(var(--slant) + 12px) 18px;
+    text-align: left;
+    clip-path: polygon(0 var(--slant), 100% 0, 100% calc(100% - var(--slant)), 0 100%);
+  }
+  .world:first-child { flex-grow: 1.3; margin-top: 0; clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--slant)), 0 100%); }
+  .world:last-child { margin-bottom: 0; clip-path: polygon(0 var(--slant), 100% 0, 100% 100%, 0 100%); }
+  .world.go { flex-grow: 40; }
+  h2 { margin-inline: 0; font-size: clamp(24px, 6.6vw, 52px); white-space: normal; }
+}
+@media (max-height: 520px) {
+  :root { --road: 52px; }
+  .world p { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .world { transition: none; }
+}
